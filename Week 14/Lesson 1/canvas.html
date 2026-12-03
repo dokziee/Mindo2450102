@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Drawing and Bar Chart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+            background: #f4f4f4;
+        }
+
+        canvas {
+            border: 2px solid black;
+            background: white;
+            max-width: 100%;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 15px;
+            background: #198754;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Canvas Drawing</h1>
+
+    <canvas id="myCanvas" width="700" height="500"></canvas>
+
+    <br>
+
+    <button onclick="redrawChart()">Generate New Chart</button>
+
+    <script>
+        const canvas = document.getElementById("myCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let values = [40, 70, 55, 90, 60];
+
+        function drawCanvas() {
+
+            // Clear the canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Filled rectangle
+            ctx.fillStyle = "blue";
+            ctx.fillRect(30, 30, 100, 60);
+
+            // Outlined rectangle
+            ctx.strokeStyle = "red";
+            ctx.lineWidth = 3;
+            ctx.strokeRect(160, 30, 100, 60);
+
+            // Circle
+            ctx.beginPath();
+            ctx.arc(340, 60, 35, 0, Math.PI * 2);
+            ctx.fillStyle = "orange";
+            ctx.fill();
+
+            // Triangle
+            ctx.beginPath();
+            ctx.moveTo(450, 90);
+            ctx.lineTo(500, 20);
+            ctx.lineTo(550, 90);
+            ctx.closePath();
+            ctx.fillStyle = "green";
+            ctx.fill();
+
+            // Text label
+            ctx.fillStyle = "black";
+            ctx.font = "20px Arial";
+            ctx.fillText("Canvas Shapes", 30, 140);
+
+            // Bar chart title
+            ctx.font = "20px Arial";
+            ctx.fillText("Five-Value Bar Chart", 30, 190);
+
+            // Chart settings
+            const chartBottom = 440;
+            const barWidth = 70;
+            const gap = 35;
+            const startX = 70;
+
+            // Draw bottom line
+            ctx.beginPath();
+            ctx.moveTo(40, chartBottom);
+            ctx.lineTo(650, chartBottom);
+            ctx.strokeStyle = "black";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Draw bars
+            values.forEach((value, index) => {
+
+                const barHeight = value * 2;
+                const x = startX + index * (barWidth + gap);
+                const y = chartBottom - barHeight;
+
+                ctx.fillStyle = "steelblue";
+                ctx.fillRect(x, y, barWidth, barHeight);
+
+                // Print value above bar
+                ctx.fillStyle = "black";
+                ctx.font = "16px Arial";
+                ctx.fillText(value, x + 25, y - 10);
+            });
+        }
+
+        // Generate new random values
+        function redrawChart() {
+            values = Array.from(
+                { length: 5 },
+                () => Math.floor(Math.random() * 100) + 1
+            );
+
+            drawCanvas();
+        }
+
+        drawCanvas();
+    </script>
+
+</body>
+</html>

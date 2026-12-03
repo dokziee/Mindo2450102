@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Image Gallery</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f4f4f4;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 700px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>My Image Gallery</h1>
+
+<div class="gallery">
+
+    <!-- Image 1: First image, no lazy loading -->
+    <img
+        src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200&q=80"
+        srcset="
+            https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=480&q=60 480w,
+            https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200&q=80 1200w
+        "
+        sizes="(max-width: 600px) 100vw, 33vw"
+        alt="Mountain landscape beside a beautiful lake"
+        width="1200"
+        height="800"
+    >
+
+    <!-- Image 2 -->
+    <img
+        src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=800&q=75"
+        alt="Tall green trees in a forest"
+        width="800"
+        height="600"
+        loading="lazy"
+    >
+
+    <!-- Image 3 -->
+    <img
+        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=75"
+        alt="Blue ocean waves along a sandy beach"
+        width="800"
+        height="600"
+        loading="lazy"
+    >
+
+    <!-- Image 4 -->
+    <img
+        src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&q=75"
+        alt="Colorful flowers blooming in a garden"
+        width="800"
+        height="600"
+        loading="lazy"
+    >
+
+    <!-- Image 5 -->
+    <img
+        src="https://images.unsplash.com/photo-1472120435266-53107fd0c44a?w=800&q=75"
+        alt="Golden sunset over a natural landscape"
+        width="800"
+        height="600"
+        loading="lazy"
+    >
+
+    <!-- Image 6 -->
+    <img
+        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=75"
+        alt="Green agricultural fields in the countryside"
+        width="800"
+        height="600"
+        loading="lazy"
+    >
+
+</div>
+
+</body>
+</html>

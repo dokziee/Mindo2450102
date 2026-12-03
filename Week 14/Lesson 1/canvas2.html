@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 3 - Canvas and SVG Charts</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        canvas, svg {
+            border: 1px solid black;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .bar {
+            fill: steelblue;
+            cursor: pointer;
+        }
+
+        .bar:hover {
+            fill: orange;
+        }
+
+        .label {
+            font-size: 14px;
+            text-anchor: middle;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Canvas Bar Chart</h2>
+    <canvas id="myCanvas" width="500" height="300"></canvas>
+
+    <h2>SVG Bar Chart</h2>
+    <svg id="mySVG" width="500" height="300"
+         viewBox="0 0 500 300"></svg>
+
+    <script>
+        const values = [40, 70, 55, 90, 60];
+
+        // CANVAS CHART
+        const canvas = document.getElementById("myCanvas");
+        const ctx = canvas.getContext("2d");
+
+        function drawCanvasChart() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const bottom = 250;
+            const barWidth = 50;
+            const gap = 35;
+
+            values.forEach((value, index) => {
+                const height = value * 2;
+                const x = 30 + index * (barWidth + gap);
+                const y = bottom - height;
+
+                ctx.fillStyle = "steelblue";
+                ctx.fillRect(x, y, barWidth, height);
+
+                ctx.fillStyle = "black";
+                ctx.textAlign = "center";
+                ctx.fillText(value, x + barWidth / 2, y - 8);
+            });
+        }
+
+        drawCanvasChart();
+
+        // SVG CHART
+        const svg = document.getElementById("mySVG");
+        const namespace = "http://www.w3.org/2000/svg";
+
+        values.forEach((value, index) => {
+            const height = value * 2;
+            const x = 30 + index * 85;
+            const y = 250 - height;
+
+            const rect = document.createElementNS(namespace, "rect");
+            rect.setAttribute("x", x);
+            rect.setAttribute("y", y);
+            rect.setAttribute("width", 50);
+            rect.setAttribute("height", height);
+            rect.setAttribute("class", "bar");
+
+            rect.addEventListener("click", function () {
+                alert("You clicked bar " + (index + 1) +
+                      " with value " + value);
+            });
+
+            svg.appendChild(rect);
+
+            const label = document.createElementNS(namespace, "text");
+            label.setAttribute("x", x + 25);
+            label.setAttribute("y", y - 8);
+            label.setAttribute("class", "label");
+            label.textContent = value;
+
+            svg.appendChild(label);
+        });
+    </script>
+
+</body>
+</html>
