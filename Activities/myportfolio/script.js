@@ -1,32 +1,17 @@
-function viewProject(projectName) {
-
-    alert(
-        projectName +
-        " is currently available in my portfolio."
-    );
-
+const toggle = document.querySelector('.menu-toggle');
+const nav = document.getElementById('site-nav');
+if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+    });
 }
 
-const navLinks = document.querySelectorAll("nav a");
-
-navLinks.forEach(function(link) {
-
-    link.addEventListener("click", function() {
-
-        navLinks.forEach(function(item) {
-            item.classList.remove("active");
-        });
-
-        this.classList.add("active");
-
+document.querySelectorAll('[data-scroll]').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const scroller = document.getElementById('expertise');
+        if (!scroller) return;
+        const step = scroller.querySelector('.card').offsetWidth + 24;
+        scroller.scrollBy({ left: step * Number(btn.dataset.scroll), behavior: 'smooth' });
     });
-
-});
-
-window.addEventListener("load", function() {
-
-    console.log(
-        "Welcome to Abdulrahim B. Mindo's Portfolio!"
-    );
-
 });

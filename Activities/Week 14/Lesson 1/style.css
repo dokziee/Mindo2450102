@@ -1,0 +1,58 @@
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 30px;
+    color: #198754;
+}
+
+.icon-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.icon {
+    display: block;
+    color: #198754;
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+
+.small {
+    width: 24px;
+}
+
+.medium {
+    width: 96px;
+}
+
+.large {
+    width: 300px;
+}
+
+.circle {
+    fill: currentColor;
+}
+
+.rectangle {
+    fill: #ffc107;
+}
+
+.star {
+    fill: white;
+}
+
+.icon:hover {
+    color: #dc3545;
+}
+
+.icon:hover .rectangle {
+    fill: #0d6efd;
+}
+
+.icon:hover .star {
+    fill: #ffffff;
+}

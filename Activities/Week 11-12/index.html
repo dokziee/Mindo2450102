@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+</head>
+<body>
+
+    <h2>Students</h2>
+
+    <form id="studentForm">
+        <input type="text" id="name" placeholder="Enter student name" required>
+        <button type="submit">Add Student</button>
+    </form>
+
+    <ul id="studentList"></ul>
+
+    <script>
+        function loadStudents() {
+            fetch("api/students.php")
+                .then(response => response.json())
+                .then(students => {
+                    const studentList = document.getElementById("studentList");
+
+                    studentList.innerHTML = "";
+
+                    students.forEach(student => {
+                        const li = document.createElement("li");
+                        li.textContent = student.name;
+                        studentList.appendChild(li);
+                    });
+                });
+        }
+
+        document.getElementById("studentForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value;
+
+            fetch("api/students.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ name: name })
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message || data.error);
+                document.getElementById("studentForm").reset();
+                loadStudents();
+            });
+        });
+
+        loadStudents();
+    </script>
+
+</body>
+</html>

@@ -1,59 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Contact | Abdulrahim B. Mindo</title>
-
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<header>
-    <h1>Welcome to My Portfolio</h1>
-    <p>My Personal Portfolio Website</p>
-</header>
-
-<nav>
-    <a href="index.php">Home</a>
-    <a href="learning.php">Learning</a>
-    <a href="projects.php">Projects</a>
-    <a href="about.php">About</a>
-    <a href="contact.php" class="active">Contact</a>
-</nav>
-
-<main>
-<section>
-
-<div class="section-title">
-    Contact
-</div>
-
-<div class="content-box">
-
-    <p>
-        <strong>Facebook:</strong>
-        Abdulrahim Mindo
-    </p>
-
-    <p>
-        <strong>Gmail:</strong>
-        mindoabdulrahim@gmail.com 
-    </p>
-
-</div>
-
+<?php
+$page = 'contact'; $title = 'Contact';
+include 'includes/header.php';
+?>
+<section class="page-head">
+    <span class="rule"></span>
+    <h1>get in touch</h1>
+    <p class="muted">Want to say hi or talk about a project? Reach me here.</p>
 </section>
-</main>
 
-<footer>
-    <p>@ 2026 Abdulrahim B. Mindo</p>
-</footer>
-
-<script src="script.js"></script>
-
-</body>
-</html>
+<section class="cards grid-2">
+    <article class="card contact-card">
+        <span class="tag">email</span>
+        <h3>mindoabdulrahim@gmail.com</h3>
+        <a class="btn btn-primary" href="mailto:mindoabdulrahim@gmail.com">send an email</a>
+    </article>
+    <article class="card contact-card">
+        <span class="tag">facebook</span>
+        <h3>Abdulrahim Mindo</h3>
+        <p class="muted">Find me on Facebook by name.</p>
+    </article>
+</section>
+<?php include 'includes/footer.php'; ?>

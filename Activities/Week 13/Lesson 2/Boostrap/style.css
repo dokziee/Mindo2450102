@@ -1,0 +1,21 @@
+
+:root {
+    --bs-primary: #198754;
+    --bs-primary-rgb: 25, 135, 84;
+    --bs-link-color: #198754;
+    --bs-link-hover-color: #146c43;
+    --bs-focus-ring-color: rgba(25, 135, 84, 0.25);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: #146c43;
+    --bs-btn-hover-border-color: #146c43;
+    --bs-btn-active-bg: #115c39;
+    --bs-btn-active-border-color: #115c39;
+}
+
+.card {
+    border-radius: 10px;
+}

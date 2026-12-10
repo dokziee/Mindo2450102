@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My SVG Logo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background: #f4f4f4;
+        }
+
+        .logo {
+            width: 300px;
+            transition: 0.3s;
+        }
+
+        .logo circle {
+            fill: #198754;
+            transition: 0.3s;
+        }
+
+        .logo rect {
+            fill: #0d6efd;
+            transition: 0.3s;
+        }
+
+        .logo text {
+            fill: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo:hover circle {
+            fill: #ffc107;
+        }
+
+        .logo:hover rect {
+            fill: #dc3545;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My Custom SVG Logo</h1>
+
+    <svg class="logo" viewBox="0 0 300 150"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Circle -->
+        <circle cx="75" cy="75" r="50"/>
+
+        <!-- Rectangle -->
+        <rect x="125" y="35" width="150" height="80" rx="10"/>
+
+        <!-- Text -->
+        <text x="200" y="83" text-anchor="middle">MY LOGO</text>
+
+    </svg>
+
+    <p>Move your mouse over the logo to change its colors.</p>
+
+</body>
+</html>

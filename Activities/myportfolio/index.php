@@ -1,83 +1,91 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Home | Abdulrahim B. Mindo</title>
-
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<header>
-    <h1>Welcome to My Portfolio</h1>
-    <p>My Personal Portfolio Website</p>
-</header>
-
-<nav>
-    <a href="index.php" class="active">Home</a>
-    <a href="learning.php">Learning</a>
-    <a href="projects.php">Projects</a>
-    <a href="about.php">About</a>
-    <a href="contact.php">Contact</a>
-</nav>
-
-<main>
-
-    <section class="profile">
-
-        <div class="profile-icon">
-            <img src="./images/mendok.jpg" alt="">
+<?php
+$page = 'home';
+$title = 'Home';
+include 'includes/header.php';
+?>
+<section class="hero">
+    <div class="hero-text">
+        <span class="rule"></span>
+        <h1>Hi, I'm Abdulrahim B. Mindo,<br>a <span class="accent">Web Developer</span><br>in the making.</h1>
+        <p>
+            BSIT student at Cotabato State University, interested in technology,
+            programming and web development. Learning, improving, and building
+            my skills one step at a time.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="contact.php">contact me</a>
+            <a class="btn btn-light" href="projects.php">browse projects</a>
         </div>
-
-        <div class="profile-info">
-
-            <h2>Abdulrahim B. Mindo</h2>
-
-            <p class="course">
-                BSIT Student • Cotabato State University
-            </p>
-
-            <p>
-                <strong>Who am I?</strong>
-            </p>
-
-            <p>
-                I am a BSIT student at Cotabato State University
-                interested in technology, programming, and web development.
-            </p>
-
-            <p>
-                Course: Bachelor of Science in Information Technology
-            </p>
-
-            <p>
-                School: Cotabato State University
-            </p>
-
-            <p>
-                Status: College Student
-            </p>
-
-            <p class="quote">
-                "Learning, improving, and building my skills one step at a time."
-            </p>
-
+    </div>
+    <div class="hero-photo">
+        <div class="ring-outer"></div>
+        <div class="ring">
+            <img src="images/mendok-web.jpg" alt="Portrait of Abdulrahim B. Mindo">
         </div>
+    </div>
+</section>
 
-    </section>
+<section class="block">
+    <div class="block-head">
+        <div>
+            <span class="rule"></span>
+            <h2>my expertise</h2>
+            <p class="muted">What I practice through school activities and projects.</p>
+        </div>
+        <div class="arrows" aria-hidden="false">
+            <button class="arrow" data-scroll="-1" aria-label="Previous">&#8249;</button>
+            <button class="arrow arrow-solid" data-scroll="1" aria-label="Next">&#8250;</button>
+        </div>
+    </div>
+    <div class="cards scroller" id="expertise">
+        <article class="card center">
+            <div class="icon-tile">&lt;/&gt;</div>
+            <h3>web development</h3>
+            <p class="muted">HTML, CSS and JavaScript for building pages that work on any screen.</p>
+        </article>
+        <article class="card center">
+            <div class="icon-tile">php</div>
+            <h3>php programming</h3>
+            <p class="muted">Server-side apps with forms, validation and PDO prepared statements.</p>
+        </article>
+        <article class="card center">
+            <div class="icon-tile">db</div>
+            <h3>databases</h3>
+            <p class="muted">MySQL tables and full create, read, update and delete (CRUD) workflows.</p>
+        </article>
+        <article class="card center">
+            <div class="icon-tile">it</div>
+            <h3>it fundamentals</h3>
+            <p class="muted">Networking and other core areas of Information Technology.</p>
+        </article>
+    </div>
+</section>
 
-</main>
-
-
-<footer>
-    <p>@ 2026 Abdulrahim B. Mindo | My Portfolio</p>
-</footer>
-
-<script src="script.js"></script>
-
-</body>
-</html>
+<section class="block">
+    <div class="block-head">
+        <div>
+            <span class="rule"></span>
+            <h2>latest projects</h2>
+            <p class="muted">Classroom information systems built with PHP and MySQL.</p>
+        </div>
+        <a class="btn btn-light" href="projects.php">all projects</a>
+    </div>
+    <div class="cards grid-3">
+        <a class="card project" href="projects/librarysystem/index.php">
+            <span class="tag">project 1</span>
+            <h3>Library Information System</h3>
+            <p class="muted">Manage books: add, view, edit and delete records.</p>
+        </a>
+        <a class="card project" href="projects/enrollmentsystem/index.php">
+            <span class="tag">project 2</span>
+            <h3>Enrollment Information System</h3>
+            <p class="muted">Keep track of student enrollment records.</p>
+        </a>
+        <a class="card project" href="projects/studentsystem/index.php">
+            <span class="tag">project 3</span>
+            <h3>Student Information System</h3>
+            <p class="muted">Student records with validated forms.</p>
+        </a>
+    </div>
+</section>
+<?php include 'includes/footer.php'; ?>

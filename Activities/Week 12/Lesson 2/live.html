@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Messages</title>
+</head>
+<body>
+
+<h2>Live Messages</h2>
+
+<ul id="messages"></ul>
+
+<script>
+const API_KEY = "a890805059b2c90e3464a68bc70435c6c8b6a99258a19a90732b2fc7a1f18248";
+
+let newestId = 0;
+
+async function loadMessages() {
+    try {
+        const response = await fetch(
+            "/Project/Week%2012/Lesson%202/api/messages.php?since=" + newestId,
+            {
+                headers: {
+                    "Authorization": "Bearer " + API_KEY
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Request failed: " + response.status);
+        }
+
+        const result = await response.json();
+
+        result.data.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item.message;
+
+            document.getElementById("messages").appendChild(li);
+        });
+
+        newestId = result.newest_id;
+
+    } catch (error) {
+        console.log("Failed to load messages:", error.message);
+    }
+}
+
+loadMessages();
+
+setInterval(() => {
+    if (!document.hidden) {
+        loadMessages();
+    }
+}, 5000);
+
+</script>
+
+</body>
+</html>

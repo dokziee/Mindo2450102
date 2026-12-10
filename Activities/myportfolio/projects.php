@@ -1,88 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php
+$page = 'projects';
+$title = 'Projects';
+include 'includes/header.php';
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+$projects = [
+    ['librarysystem',      'Library Information System',       'Manage books with create, view, edit and delete.'],
+    ['enrollmentsystem',   'Enrollment Information System',    'Track student enrollment records.'],
+    ['studentsystem',      'Student Information System',       'Student records with validated forms.'],
+    ['hotelbookingsystem', 'Hotel Booking Information System', 'Handle guest bookings and room details.'],
+    ['productsystem',      'Product Information System',       'Maintain a catalog of products.'],
+];
+?>
+<section class="page-head">
+    <span class="rule"></span>
+    <h1>my projects</h1>
+    <p class="muted">Basic CRUD systems built with plain PHP, PDO and MySQL. Run them on a local server such as XAMPP.</p>
+</section>
 
-    <title>Projects | Abdulrahim B. Mindo</title>
-
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<header>
-    <h1>Welcome to My Portfolio</h1>
-    <p>My Personal Portfolio Website</p>
-</header>
-
-<nav>
-    <a href="index.php">Home</a>
-    <a href="learning.php">Learning</a>
-    <a href="projects.php" class="active">Projects</a>
-    <a href="about.php">About</a>
-    <a href="contact.php">Contact</a>
-</nav>
-
-
-<main>
-
-    <section>
-
-        <div class="section-title">
-            Projects
-        </div>
-
-        <div class="projects">
-
-            <div class="project-card">
-                <a href="./projects/librarysystem/index.php">
-                <strong>Project 1</strong>
-                <h3>Library Information System</h3>
-                <p>This is my Library Information System</p>
-                </a>
-            </div>
-            <div class="project-card">
-                <a href="./projects/enrollmentsystem/index.php">
-                <strong>Project 2</strong>
-                <h3>Enrollment Information System</h3>
-                <p>This is my Enrollment Information System</p>
-                </a>
-            </div>
-            <div class="project-card">
-                <a href="./projects/studentsystem/index.php">
-                <strong>Project 3</strong>
-                <h3>Student Information System</h3>
-                <p>This is my Student Information System</p>
-                </a>
-            </div>
-            <div class="project-card">
-                <a href="./projects/hotelbookingsystem/index.php">
-                <strong>Project 4</strong>
-                <h3>Hotel Booking Information System</h3>
-                <p>This is my Hotel Booking Information System</p>
-                </a>
-            </div>
-            <div class="project-card">
-                <a href="./projects/productsystem/index.php">
-                <strong>Project 5</strong>
-                <h3>Product Information System</h3>
-                <p>This is my Product Information System</p>
-                </a>
-            </div>
-        </div>
-
-    </section>
-
-</main>
-
-
-<footer>
-    <p>@ 2026 Abdulrahim B. Mindo</p>
-</footer>
-
-<script src="script.js"></script>
-
-</body>
-</html>
+<section class="cards grid-3">
+    <?php foreach ($projects as $i => [$folder, $name, $desc]): ?>
+        <a class="card project" href="projects/<?= $folder ?>/index.php">
+            <span class="tag">project <?= $i + 1 ?></span>
+            <h3><?= htmlspecialchars($name) ?></h3>
+            <p class="muted"><?= htmlspecialchars($desc) ?></p>
+            <span class="more">open project &rarr;</span>
+        </a>
+    <?php endforeach; ?>
+</section>
+<?php include 'includes/footer.php'; ?>

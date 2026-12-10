@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+</head>
+<body>
+
+    <h2>Student List</h2>
+
+    <form id="studentForm">
+        <input type="text" id="name" placeholder="Student Name">
+        <input type="email" id="email" placeholder="Email">
+        <button type="submit">Add Student</button>
+    </form>
+
+    <p id="status">Loading students...</p>
+
+    <ul id="studentList"></ul>
+
+    <script>
+        function loadStudents() {
+            const status = document.getElementById("status");
+            const studentList = document.getElementById("studentList");
+
+            status.textContent = "Loading students...";
+            studentList.textContent = "";
+
+            fetch("api/students.php")
+                .then(res => {
+                    if (!res.ok) {
+                        throw new Error("Failed to load students.");
+                    }
+                    return res.json();
+                })
+                .then(students => {
+                    status.textContent = "";
+
+                    students.forEach(student => {
+                        const li = document.createElement("li");
+                        li.textContent = student.name + " - " + student.email;
+                        studentList.appendChild(li);
+                    });
+                })
+                .catch(error => {
+                    status.textContent = "Unable to load students.";
+                });
+        }
+
+        document.getElementById("studentForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+
+            fetch("api/students.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email
+                })
+            })
+            .then(async res => {
+                const data = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(data.error);
+                }
+
+                alert("Student added successfully!");
+                document.getElementById("studentForm").reset();
+                loadStudents();
+            })
+            .catch(error => {
+                alert(error.message);
+            });
+        });
+
+        loadStudents();
+    </script>
+
+</body>
+</html>

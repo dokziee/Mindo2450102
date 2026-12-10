@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Drawing</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 30px;
+            background: #f4f4f4;
+        }
+
+        canvas {
+            border: 2px solid black;
+            background: white;
+            max-width: 100%;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 15px;
+            background: #198754;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Drawing on Canvas</h1>
+
+    <canvas id="myCanvas" width="500" height="300"></canvas>
+
+    <br>
+
+    <button onclick="changeColor()">Change Color</button>
+
+    <script>
+        const canvas = document.getElementById("myCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let color = "blue";
+
+        function drawShapes() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw rectangle
+            ctx.fillStyle = color;
+            ctx.fillRect(50, 50, 150, 100);
+
+            // Draw circle
+            ctx.beginPath();
+            ctx.arc(330, 100, 50, 0, Math.PI * 2);
+            ctx.fillStyle = "orange";
+            ctx.fill();
+        }
+
+        function changeColor() {
+            color = color === "blue" ? "red" : "blue";
+            drawShapes();
+        }
+
+        drawShapes();
+    </script>
+
+</body>
+</html>

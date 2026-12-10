@@ -1,84 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php
+$page = 'about'; $title = 'About';
+include 'includes/header.php';
+?>
+<section class="page-head">
+    <span class="rule"></span>
+    <h1>about me</h1>
+    <p class="muted">A little about who I am, what I study and what I enjoy.</p>
+</section>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Portfolio | Abdulrahim B. Mindo</title>
-
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<header>
-    <h1>Welcome to My Portfolio</h1>
-    <p>My Personal Portfolio Website</p>
-</header>
-
-<nav>
-    <a href="index.php">Home</a>
-    <a href="learning.php">Learning</a>
-    <a href="projects.php">Projects</a>
-    <a href="about.php" class="active">About</a>
-    <a href="contact.php">Contact</a>
-</nav>
-
-
-<main>
-
-    <section>
-
-        <div class="section-title">
-            About Me
-        </div>
-
-        <div class="content-box">
-
-            <p>
-                <strong>Name:</strong>
-                Abdulrahim B. Mindo
-            </p>
-
-            <p>
-                <strong>Course:</strong>
-                Bachelor of Science in Information Technology
-            </p>
-
-            <p>
-                <strong>School:</strong>
-                Cotabato State University
-            </p>
-
-            <p>
-                <strong>Favorite Sports:</strong>
-                Badminton, Volleyball, Basketball
-            </p>
-
-            <p>
-                <strong>Favorite Foods:</strong>
-                Kwek-kwek, Fishball, Hotdog
-            </p>
-
-            <p>
-                <strong>Interests:</strong>
-                Programming, Web Development, Technology,
-                and Learning New Skills
-            </p>
-
-        </div>
-
-    </section>
-
-</main>
-
-
-<footer>
-    <p>@ 2026 Abdulrahim B. Mindo</p>
-</footer>
-
-<script src="script.js"></script>
-
-</body>
-</html>
+<section class="about-grid">
+    <div class="card about-photo">
+        <img src="images/mendok-web.jpg" alt="Abdulrahim B. Mindo">
+        <p class="quote">&ldquo;Learning, improving, and building my skills one step at a time.&rdquo;</p>
+    </div>
+    <div class="card facts">
+        <dl>
+            <div><dt>name</dt><dd>Abdulrahim B. Mindo</dd></div>
+            <div><dt>course</dt><dd>Bachelor of Science in Information Technology</dd></div>
+            <div><dt>school</dt><dd>Cotabato State University</dd></div>
+            <div><dt>status</dt><dd>College Student</dd></div>
+            <div><dt>interests</dt><dd>Programming, Web Development, Technology, and Learning New Skills</dd></div>
+            <div><dt>favorite sports</dt><dd>Badminton, Volleyball, Basketball</dd></div>
+            <div><dt>favorite foods</dt><dd>Kwek-kwek, Fishball, Hotdog</dd></div>
+        </dl>
+    </div>
+</section>
+<?php include 'includes/footer.php'; ?>

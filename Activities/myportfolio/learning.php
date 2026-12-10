@@ -1,67 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php
+$page = 'learning';
+$title = 'Learning';
+include 'includes/header.php';
+?>
+<section class="page-head">
+    <span class="rule"></span>
+    <h1>my learning</h1>
+    <p class="muted">As a BSIT student, I am continuously learning across Information Technology.</p>
+</section>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<section class="cards grid-2">
+    <article class="card">
+        <h3>what i am learning</h3>
+        <p class="muted">
+            Programming, web development, databases, networking, and other
+            areas of Information Technology.
+        </p>
+    </article>
+    <article class="card">
+        <h3>what i practice</h3>
+        <p class="muted">
+            HTML, CSS, JavaScript, PHP and different programming concepts
+            through school activities and projects.
+        </p>
+    </article>
+</section>
 
-    <title>Learning | Abdulrahim B. Mindo</title>
-
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<header>
-    <h1>Welcome to My Portfolio</h1>
-    <p>My Personal Portfolio Website</p>
-</header>
-
-<nav>
-    <a href="index.php">Home</a>
-    <a href="learning.php" class="active">Learning</a>
-    <a href="projects.php">Projects</a>
-    <a href="about.php">About</a>
-    <a href="contact.php">Contact</a>
-</nav>
-
-
-<main>
-
-    <section>
-
-        <div class="section-title">
-            My Learning
-        </div>
-
-        <div class="content-box">
-
-            <h3>What I am learning</h3>
-
-            <p>
-                As a BSIT student, I am continuously learning
-                about programming, web development, databases,
-                networking, and other areas of Information Technology.
-            </p>
-
-            <p>
-                I am also practicing HTML, CSS, JavaScript, PHP,
-                and different programming concepts through school
-                activities and projects.
-            </p>
-
-        </div>
-
-    </section>
-
-</main>
-
-
-<footer>
-    <p>@ 2026 Abdulrahim B. Mindo</p>
-</footer>
-
-<script src="script.js"></script>
-
-</body>
-</html>
+<section class="block">
+    <h2>tools &amp; languages</h2>
+    <div class="chips">
+        <span class="chip">HTML</span>
+        <span class="chip">CSS</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">PHP</span>
+        <span class="chip">MySQL</span>
+        <span class="chip">Networking</span>
+    </div>
+</section>
+<?php include 'includes/footer.php'; ?>

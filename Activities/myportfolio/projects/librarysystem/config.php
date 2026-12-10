@@ -1,8 +1,8 @@
 <?php
-$host = 'localhost';
-$dbName = 'library_db';
-$username = 'root'; // Change this to the database username supplied by your instructor.
-$password = '';     // Change this to the database password supplied by your instructor.
+$host = '127.0.0.1';
+$dbName = 'mindo2450102';
+$username = 'mindo2450102';
+$password = 'mindo2450102';
 
 try {
     $pdo = new PDO(
